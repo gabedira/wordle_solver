@@ -1,0 +1,124 @@
+// File name: Trie.cpp
+// Author: Gabriel Diraviam
+// userid: diraviga
+// Email: gabriel.a.diraviam@vanderbilt.edu
+// Class: CS2201 @ Vanderbilt U.
+// Assignment Number: proj 9
+// Description: Method definitions for the Trie class
+// Honor statement: I pledge on my honor that I have neither given nor received any unauthorized
+//                  aid.
+// Last Changed: 11/20/2019
+
+#include "Trie.h"
+#include <stdexcept>
+#include <iostream>
+#include <fstream>
+
+// Default Constructor
+Trie::Trie(): myRoot(new TrieNode(' ', false))
+{}
+
+
+// Copy Constructor
+// pre:  Class object, rhs, exists
+// post: Object is initialized to be a copy of the parameter
+Trie::Trie(const Trie& rhs): myRoot(nullptr)
+{
+    if(rhs.myRoot != nullptr)
+    {
+        myRoot = new TrieNode(*(rhs.myRoot));
+    }
+}
+
+// Class Destructor
+// Destroys a Trie
+// pre:  Class object exists
+// post: Class object does not exist
+Trie::~Trie()
+{
+    delete myRoot;
+    myRoot = nullptr;
+}
+
+// Assignment operator
+// Assigns a Trie to another
+// pre: both class objects exist
+// post: this class object gets assigned a copy of the parameter class object
+const Trie& Trie::operator= (const Trie& rhs)
+{
+    if (this != &rhs)
+    {
+        Trie temp(rhs);
+        std::swap(myRoot, temp.myRoot);
+    }
+    return *this;
+}
+
+// Insert
+// Inserts str into the Trie.
+// pre: trie exists, word is all lowercase
+// post: word is inserted into trie
+void Trie::insert(const std::string& word)
+{
+    myRoot->insert(word);
+}
+
+// loadFromFile
+// inserts all words from the specified file into the Trie. Throws std::invalid_argument
+// exception if the file cannot be opened.
+// pre: trie exists
+// post: trie now includes all words from the file
+void Trie::loadFromFile(const std::string& fileName)
+{
+    std::string str;
+    std::ifstream file(fileName.c_str());
+    // Do error checking here
+    if (!file) {
+        throw std::invalid_argument("Unable to open file");
+    }
+
+    while (file >> str)
+    {
+        this->insert(str);
+    }
+
+    file.close();
+
+}
+
+// isWord
+// checks if word is in the Trie
+// pre: word is all lowercase
+// post: trie is unchanged
+bool Trie::isWord(const std::string& word) const
+{
+    return myRoot->isWord(word);
+}
+
+// isPrefix
+// checks if pre is a prefix of a word in the Trie
+// pre: pre is all lowercase
+// post: trie is unchanged
+bool Trie::isPrefix(const std::string& pre) const
+{
+    return myRoot->isPrefix(pre);
+}
+
+// print
+// prints all words in the Trie in alphabetical order
+// pre: trie exits
+// post: trie is unchanged
+void Trie::print() const
+{
+    myRoot->print("");
+}
+
+
+// count
+// returns a count of all the words in the Trie
+// pre: trie exists
+// post: trie is unchanged
+size_t Trie::wordCount() const
+{
+    return myRoot->wordCount();
+}

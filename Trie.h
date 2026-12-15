@@ -15,6 +15,7 @@
 
 #include <cstddef>
 #include "TrieNode.h"
+#include "Knowledge.h"
 
 class Trie
 {
@@ -49,6 +50,12 @@ public:
     // post: word is inserted into trie
     void insert(const std::string& word);
 
+    // Delete
+    // Deletes str from the Trie, and prunes the trie if necessary.
+    // pre: trie exists, word is all lowercase
+    // post: word is inserted into trie
+    int delete_word(const std::string& word);
+
     // loadFromFile
     // inserts all words from the specified file into the Trie. Throws std::invalid_argument
     // exception if the file cannot be opened.
@@ -79,6 +86,14 @@ public:
     // pre: trie exists
     // post: trie is unchanged
     size_t wordCount() const;
+
+    size_t wordCount(Knowledge knowledge) const;
+
+    void subTrie(const Knowledge knowledge);
+
+    void shave(size_t level);
+
+
 
 };
 

@@ -63,6 +63,48 @@ void Trie::insert(const std::string& word)
     myRoot->insert(word);
 }
 
+// delete
+// deletes str from the Trie.
+// pre: trie exists, word is all lowercase
+// post: word is deleted from trie
+// ret: 2 - was not a word to begin with, nothing changed
+//      1 - was a word to begin with, deleted successfully
+//      0 - was a word to begin with, pruned branch
+//      -1 - something went wrong
+// TODO: complete this
+// int Trie::delete_word(const std::string& word)
+// {
+//     if (!this->isWord(word)) {
+//         return 2;
+//     }
+//
+//     TrieNode* current = myRoot;
+//
+//     std::string temp_word = word;
+//     TrieNode** pointers = new TrieNode*[temp_word.length()];
+//
+//     int i = 0;
+//     while (temp_word.length() > 1) {
+//         current = current->children[temp_word[0] - 'a'];
+//         pointers[i] = current;
+//         temp_word = temp_word.substr(1);
+//         i++;
+//     }
+//     current = current->children[temp_word[0] - 'a'];
+//     pointers[i] = current;
+//
+//     current->contains = false;
+//     if (current->isPrefix("")) {
+//         return 1;
+//     }
+//     current = myRoot;
+//     for (int j = word.length() - 1; j >= 0; j--) {
+//         if (current->contains) {}
+//     }
+//     return 3;
+// }
+
+
 // loadFromFile
 // inserts all words from the specified file into the Trie. Throws std::invalid_argument
 // exception if the file cannot be opened.
@@ -121,4 +163,35 @@ void Trie::print() const
 size_t Trie::wordCount() const
 {
     return myRoot->wordCount();
+}
+
+void Trie::subTrie(const Knowledge knowledge) {
+    size_t wordLength = knowledge.getWordLength();
+
+    if (wordLength == 0) {
+        std::cout << "We are not supposed to be here " << std::endl;
+        return;
+    }
+
+    // if (wordLength == 1) {
+    //     for (size_t i = 0; i < NUM_CHARS; i++) {
+    //         delete myRoot->children[i];
+    //         myRoot->children[i] = nullptr;
+    //     }
+    //     return;
+    // }
+
+    auto validNext = knowledge.boolPossibleAt(0);
+    for (size_t i = 0; i< NUM_CHARS; i++) {
+        if (validNext[i]) {
+            myRoot->children[i]->subTrie(knowledge);
+        }else {
+            delete myRoot->children[i];
+            myRoot->children[i] = nullptr;
+        }
+    }
+}
+
+void Trie::shave(size_t level) {
+    myRoot->shave(level+1);
 }

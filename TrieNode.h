@@ -13,6 +13,8 @@
 #define TRIENODE_H
 #include <cstddef>   // make gcc & CLion happy
 #include <string>
+
+#include "Knowledge.h"
 const int NUM_CHARS = 26;
 
 class TrieNode
@@ -23,9 +25,11 @@ private:
     char val;
     bool contains;
     TrieNodePtr children[NUM_CHARS];
+    //TrieNodePtr parent;
 
 public:
     // Class Constructor
+    // TrieNode(char c, bool b, TrieNode* parent);
     TrieNode(char c, bool b);
 
     // Copy Constructor
@@ -52,6 +56,13 @@ public:
     // post str is inserted
     void insert(const std::string& str);
 
+    // Delete
+    // Deletes str starting with the given TrieNode. Creates new ones as needed, and sets the flag
+    // on the last node
+    // pre: node exists
+    // post str is inserted
+    int delete_word(const std::string& str);
+
     // isWord
     // checks if str is in the sub-Trie starting at the given node. Otherwise returns false
     // pre: node exists, str is all lowercase
@@ -76,6 +87,11 @@ public:
     // post: node is unchanged
     size_t wordCount() const;
 
+    void subTrie(Knowledge);
+
+    void shave(size_t level);
+
+    friend class Trie;
 };
 
 

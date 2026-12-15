@@ -11,10 +11,14 @@
 
 #include "TrieNode.h"
 #include <stdexcept>
+#include <algorithm>
 #include <iostream>
+
+#include "Knowledge.h"
 
 // Class Constructor
 TrieNode::TrieNode(char c, bool b): val(c), contains(b), children()
+// ,parent(parent)
 { }
 
 // Copy Constructor
@@ -27,6 +31,7 @@ TrieNode::TrieNode(const TrieNode& rhs): val(rhs.val), contains(rhs.contains), c
         if(rhs.children[i] != nullptr)
         {
              children[i] = new TrieNode(*rhs.children[i]);
+             // children[i]-> parent = this;
         }
     }
 }
@@ -59,6 +64,7 @@ const TrieNode& TrieNode::operator= (const TrieNode& rhs)
         std::swap(val, temp.val);
         std::swap(contains, temp.contains);
         std::swap(children, temp.children);
+        // std::swap(parent, temp.parent);
     }
     return *this;
 }
@@ -83,6 +89,7 @@ void TrieNode::insert(const std::string& str)
         else //if the child node does not exist, we make it then set it to true
         {
             children[str[0] - 'a'] = new TrieNode(str[0], true);
+            // , this);
         }
     }
     else
@@ -90,6 +97,7 @@ void TrieNode::insert(const std::string& str)
         if(children[str[0] -'a'] == nullptr)
         {
             children[str[0] - 'a'] = new TrieNode(str[0], false);
+            // , this);
         }
         children[str[0] - 'a']->insert(str.substr(1));
     }
@@ -194,3 +202,53 @@ size_t TrieNode::wordCount() const
     return total;
 }
 
+void TrieNode::subTrie(Knowledge knowledge) {
+    size_t wordLength = knowledge.getWordLength();
+
+    if (wordLength == 0) {
+        std::cout << "We are not supposed to be here " << std::endl;
+        return;
+    }
+
+    if (wordLength == 1) {
+        for (size_t i = 0; i < NUM_CHARS; i++) {
+            delete children[i];
+            children[i] = nullptr;
+        }
+        return;
+    }
+
+    auto validNext = knowledge.boolPossibleAt(1);
+    for (size_t i = 0; i< NUM_CHARS; i++) {
+        if (validNext[i] && children[i] != nullptr) {
+            children[i]->subTrie(knowledge.subKnowledge(1));
+        }else {
+            delete children[i];
+            children[i] = nullptr;
+        }
+    }
+
+    // std::vector<char> possibleLetters = knowledge.possibleAt(0);
+    //
+    // if(std::find(possibleLetters.begin(), possibleLetters.end(), this->val) == possibleLetters.end()) {
+    //     return nullptr;
+    // }
+}
+
+void TrieNode::shave(size_t level) {
+    if (level == 1) {
+        for (size_t i = 0; i < NUM_CHARS; i++) {
+            delete children[i];
+            children[i] = nullptr;
+        }
+    }else {
+        contains = false;
+        for (size_t i = 0; i < NUM_CHARS; i++) {
+            if (children[i] != nullptr) {
+                children[i]->shave(level -1);
+            }
+        }
+    }
+
+
+}

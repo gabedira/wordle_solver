@@ -9,13 +9,21 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 
 
 set (SOURCE_FILES
-        project9.cpp
-        #texttwistdriver.cpp
-        TextTwist.h
-        TextTwist.cpp
+#        project9.cpp
         Trie.h
         Trie.cpp
         TrieNode.h
-        TrieNode.cpp)
+        TrieNode.cpp
+        Knowledge.h
+        Knowledge.cpp
+        KnowledgeDriver.cpp
+        KnowledgeDriver.h)
+
+#set (SOURCE_FILES2
+#        KnowledgeDriver.cpp
+#        Knowledge.cpp
+#        Knowledge.h)
 
 add_executable(wordle_solver ${SOURCE_FILES})
+
+#add_executable(knowledge_tester ${SOURCE_FILES2})

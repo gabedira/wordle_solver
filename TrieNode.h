@@ -91,6 +91,10 @@ public:
 
     void shave(size_t level);
 
+    size_t leafCount() const;
+
+    void tidy(TrieNode* parent);
+
     friend class Trie;
 };
 

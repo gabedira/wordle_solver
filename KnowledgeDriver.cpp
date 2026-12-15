@@ -27,12 +27,19 @@ int main() {
 
     Trie words;
     words.loadFromFile("ospd.txt");
-    std::cout << words.wordCount() << std::endl;
+    std::cout << "word count: " << words.wordCount() << std::endl;
+    std::cout << "leaf count: " << words.leafCount() << std::endl;
     std::cout << std::endl;
 
     words.shave(5);
-    std::cout << words.wordCount() << std::endl;
-    //words.print();
+    std::cout << "word count: " << words.wordCount() << std::endl;
+    std::cout << "leaf count: " << words.leafCount() << std::endl;
+    std::cout << std::endl;
+
+    words.tidy();
+    std::cout << "word count: " << words.wordCount() << std::endl;
+    std::cout << "leaf count: " << words.leafCount() << std::endl;
+    std::cout << std::endl;
 
     words.subTrie(know1);
     std::cout << words.wordCount() << std::endl;

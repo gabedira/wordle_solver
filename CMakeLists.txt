@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 4.4)
 project(wordle_solver)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++20 -Wall -Werror -Wextra -pedantic -pedantic-errors")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++23 -Wall -Werror -Wextra -pedantic -pedantic-errors")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 
 
@@ -16,8 +16,14 @@ set (SOURCE_FILES
         TrieNode.cpp
         Knowledge.h
         Knowledge.cpp
-        KnowledgeDriver.cpp
-        KnowledgeDriver.h)
+#        KnowledgeDriver.cpp
+#        KnowledgeDriver.h
+        wordle.cpp
+        wordle.h
+        WordleDriver.cpp
+        WordleDriver.h
+        Color.cpp
+        Color.h)
 
 #set (SOURCE_FILES2
 #        KnowledgeDriver.cpp

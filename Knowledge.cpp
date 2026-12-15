@@ -8,7 +8,7 @@
 #include <stdexcept>
 #include <iostream>
 #include <fstream>
-
+#include "Color.h"
 #include <vector>
 
 // Default Constructor

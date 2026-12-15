@@ -12,6 +12,7 @@
 #include "TrieNode.h"
 #include <stdexcept>
 #include <algorithm>
+#include <complex>
 #include <iostream>
 
 #include "Knowledge.h"
@@ -249,6 +250,54 @@ void TrieNode::shave(size_t level) {
             }
         }
     }
+}
 
+size_t TrieNode::leafCount() const{
 
+    bool isLeaf = true;
+    for (size_t i = 0; i < NUM_CHARS; i++) {
+        if (children[i] != nullptr) {
+            isLeaf = false;
+            break;
+        }
+    }
+    if (isLeaf)
+        return 1;
+
+    size_t count = 0;
+    for (size_t i = 0; i < NUM_CHARS; i++) {
+        if (children[i] != nullptr) {
+            count += children[i]->leafCount();
+        }
+    }
+    return count;
+}
+
+void TrieNode::tidy(TrieNode* parent) {
+    for (size_t i = 0; i < NUM_CHARS; i++) {
+        if (children[i] != nullptr) {
+            children[i]->tidy(this);
+        }
+    }
+
+    if (contains) {
+        return;
+    }
+
+    if (parent == nullptr) {
+        return;
+    }
+
+    bool noChildren = true;
+    for (size_t i = 0; i < NUM_CHARS; i++) {
+        if (children[i] != nullptr) {
+            noChildren = false;
+            break;
+        }
+    }
+
+    if (noChildren) {
+        parent->children[val - 'a'] = nullptr;
+        delete this;
+    }
 }

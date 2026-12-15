@@ -13,6 +13,7 @@
 #include <stdexcept>
 #include <iostream>
 #include <fstream>
+#include <stack>
 
 // Default Constructor
 Trie::Trie(): myRoot(new TrieNode(' ', false))
@@ -194,4 +195,13 @@ void Trie::subTrie(const Knowledge knowledge) {
 
 void Trie::shave(size_t level) {
     myRoot->shave(level+1);
+}
+
+// TODO fix this
+void Trie::tidy() {
+    myRoot->tidy(nullptr);
+}
+
+size_t Trie::leafCount() const {
+    return myRoot->leafCount();
 }

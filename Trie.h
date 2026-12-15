@@ -93,6 +93,10 @@ public:
 
     void shave(size_t level);
 
+    void tidy();
+
+    size_t leafCount() const;
+
 
 
 };

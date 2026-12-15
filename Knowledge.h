@@ -11,13 +11,10 @@ const int NUM_LETTERS = 26;
 #include <string>
 #include <list>
 #include <vector>
+#include "Color.h"
 
 // #include "TrieNode.h"
-enum class Color {
-    Grey,    // 0
-    Yellow,  // 1
-    Green    // 2
-};
+
 
 class Knowledge
 {

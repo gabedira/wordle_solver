@@ -7,15 +7,24 @@
 #include <algorithm>
 #include <iostream>
 
-Wordle::Wordle(std::string wordIn):word(wordIn), containsCount(NUM_LETTERS, 0) {
+Wordle::Wordle(std::string wordIn): containsCount(NUM_CHARS, 0){
+    set(wordIn);
+}
+
+void Wordle::set(const std::string &wordIn) {
+    word= wordIn;
+    for (size_t i = 0; i < NUM_CHARS; i++) {
+        containsCount[i] = 0;
+    }
     for (size_t i = 0; i < word.length(); i++) {
         containsCount[word[i] - 'a']++;
     }
+
 }
 
-std::vector<Color> Wordle::oneRound(std::string wordIn) {
+std::vector<Color> Wordle::oneRound(std::string wordIn) const {
     if (wordIn.length() != word.length()) {
-        std::cout << "Error: Inputted word has incorrect length" << std::endl;
+        std::cout << "Error: Inputted word ("<< wordIn <<") has incorrect length" << std::endl;
     }
 
     std::vector<Color> ret(wordIn.length(), Color::Grey);

@@ -12,10 +12,11 @@
 #ifndef TRIENODE_H
 #define TRIENODE_H
 #include <cstddef>   // make gcc & CLion happy
+#include <list>
 #include <string>
 
 #include "Knowledge.h"
-const int NUM_CHARS = 26;
+// const int NUM_CHARS = 26;
 
 class TrieNode
 {
@@ -94,6 +95,8 @@ public:
     size_t leafCount() const;
 
     void tidy(TrieNode* parent);
+
+    void addToList(std::string prefix, std::list<std::string>* myList) const;
 
     friend class Trie;
 };

@@ -170,7 +170,7 @@ void Trie::subTrie(const Knowledge knowledge) {
     size_t wordLength = knowledge.getWordLength();
 
     if (wordLength == 0) {
-        std::cout << "We are not supposed to be here " << std::endl;
+        std::cout << "Error: give a nonempty knowledge" << std::endl;
         return;
     }
 
@@ -182,26 +182,37 @@ void Trie::subTrie(const Knowledge knowledge) {
     //     return;
     // }
 
-    auto validNext = knowledge.boolPossibleAt(0);
+    auto validNext = knowledge.getBoolPossibleAt(0);
     for (size_t i = 0; i< NUM_CHARS; i++) {
         if (validNext[i]) {
-            myRoot->children[i]->subTrie(knowledge);
+            if (myRoot->children[i] != nullptr) {
+                myRoot->children[i]->subTrie(knowledge);
+            }
+
         }else {
             delete myRoot->children[i];
             myRoot->children[i] = nullptr;
         }
     }
+
+    tidy();
 }
 
 void Trie::shave(size_t level) {
     myRoot->shave(level+1);
+    tidy();
 }
 
-// TODO fix this
 void Trie::tidy() {
     myRoot->tidy(nullptr);
 }
 
 size_t Trie::leafCount() const {
     return myRoot->leafCount();
+}
+
+std::list<std::string> Trie::getList() {
+    std::list<std::string>* myList = new std::list<std::string>;
+    myRoot->addToList("", myList);
+    return *myList;
 }

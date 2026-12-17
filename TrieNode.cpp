@@ -205,9 +205,30 @@ size_t TrieNode::wordCount() const
 
 void TrieNode::subTrie(Knowledge knowledge) {
     size_t wordLength = knowledge.getWordLength();
+    std::vector<bool> mustContain = knowledge.getBoolMustContains();
+
+    size_t numContainsConstraints = 0;
+    for (size_t i = 0; i < NUM_CHARS; i++) {
+        if(mustContain[i]) {
+            numContainsConstraints++;
+        }
+    }
+
+    if (numContainsConstraints > wordLength) {
+        contains = false;
+        for (size_t i = 0; i < NUM_CHARS; i++) {
+            delete children[i];
+            children[i] = nullptr;
+        }
+        return;
+    }
 
     if (wordLength == 0) {
-        std::cout << "We are not supposed to be here " << std::endl;
+        contains = false;
+        for (size_t i = 0; i < NUM_CHARS; i++) {
+            delete children[i];
+            children[i] = nullptr;
+        }
         return;
     }
 
@@ -216,18 +237,34 @@ void TrieNode::subTrie(Knowledge knowledge) {
             delete children[i];
             children[i] = nullptr;
         }
+        if (numContainsConstraints > 0 && !mustContain[val - 'a']) {
+            contains = false;
+        }
         return;
     }
 
-    auto validNext = knowledge.boolPossibleAt(1);
-    for (size_t i = 0; i< NUM_CHARS; i++) {
-        if (validNext[i] && children[i] != nullptr) {
-            children[i]->subTrie(knowledge.subKnowledge(1));
-        }else {
-            delete children[i];
-            children[i] = nullptr;
+    auto validNext = knowledge.getBoolPossibleAt(1);
+    if (mustContain[val - 'a']) {
+        for (size_t i = 0; i< NUM_CHARS; i++) {
+            if (validNext[i] && children[i] != nullptr) {
+                children[i]->subTrie(knowledge.subKnowledge(1, val));
+            }else {
+                delete children[i];
+                children[i] = nullptr;
+            }
         }
     }
+    else {
+        for (size_t i = 0; i< NUM_CHARS; i++) {
+            if (validNext[i] && children[i] != nullptr) {
+                children[i]->subTrie(knowledge.subKnowledge(1, 'a'-1));
+            }else {
+                delete children[i];
+                children[i] = nullptr;
+            }
+        }
+    }
+
 
     // std::vector<char> possibleLetters = knowledge.possibleAt(0);
     //
@@ -299,5 +336,16 @@ void TrieNode::tidy(TrieNode* parent) {
     if (noChildren) {
         parent->children[val - 'a'] = nullptr;
         delete this;
+    }
+}
+
+void TrieNode::addToList(std::string prefix, std::list<std::string>* myList) const {
+    if (contains) {
+        myList->push_back(prefix);
+    }
+    for (char c = 'a'; c <= 'z'; c++) {
+        if (children[c - 'a'] != nullptr) {
+            children[c - 'a']->addToList(prefix + c, myList);
+        }
     }
 }

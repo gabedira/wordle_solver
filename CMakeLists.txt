@@ -20,15 +20,13 @@ set (SOURCE_FILES
 #        KnowledgeDriver.h
         wordle.cpp
         wordle.h
-        WordleDriver.cpp
-        WordleDriver.h
+#        WordleDriver.cpp
+#        WordleDriver.h
         Color.cpp
-        Color.h)
-
-#set (SOURCE_FILES2
-#        KnowledgeDriver.cpp
-#        Knowledge.cpp
-#        Knowledge.h)
+        Color.h
+        Guesser.cpp
+        Guesser.h
+        GuesserDriver.cpp)
 
 add_executable(wordle_solver ${SOURCE_FILES})
 

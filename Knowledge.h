@@ -5,11 +5,9 @@
 #ifndef WORDLE_SOLVER_KNOWLEDGE_H
 #define WORDLE_SOLVER_KNOWLEDGE_H
 
-const int WORD_LENGTH = 5;
-const int NUM_LETTERS = 26;
+const int NUM_CHARS = 26;
 
 #include <string>
-#include <list>
 #include <vector>
 #include "Color.h"
 
@@ -27,6 +25,8 @@ private:
     // pre:  Class object, rhs, exists
     // post: Object is initialized to be a copy of the parameter
     Knowledge(const std::vector<std::vector<bool>> rhsPossibleLetters);
+
+    Knowledge(const std::vector<std::vector<bool>> rhsPossibleLetters, std::vector<bool> rhsMustContain);
 
 
 public:
@@ -61,9 +61,15 @@ public:
     // gives the subknowledge starting at position start
     Knowledge subKnowledge(size_t start) const;
 
+    Knowledge subKnowledge(size_t start, char omittedLetter) const;
+
+
     std::vector<char> possibleAt(size_t index) const;
 
-    std::vector<bool> boolPossibleAt(size_t index) const;
+    std::vector<char> getMustContains() const;
+    std::vector<bool> getBoolMustContains() const;
+
+    std::vector<bool> getBoolPossibleAt(size_t index) const;
 
     size_t numPossibleAt(size_t index) const;
 

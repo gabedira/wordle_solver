@@ -97,8 +97,7 @@ public:
 
     size_t leafCount() const;
 
-
-
+    std::list<std::string> getList();
 };
 
 #endif //TRIE_H

@@ -18,9 +18,11 @@ private:
 
 public:
     // Default Constructor
-    Wordle(std::string wordIn);
+    Wordle(std::string wordIn = "");
 
-    std::vector<Color> oneRound(std::string wordIn);
+    std::vector<Color> oneRound(std::string wordIn) const;
+
+    void set(const std::string &wordIn);
 
 };
 

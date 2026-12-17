@@ -7,18 +7,43 @@
 #include <iostream>
 #include <random>
 
-Guesser::Guesser(std::string fileName, size_t inWordLength) : knowledge(inWordLength) {
+Guesser::Guesser(std::string fileName, size_t inWordLength) : knowledge(inWordLength), isFirstGuess(true) {
     possibleWords.loadFromFile(fileName);
-    possibleWords.shave(5);
+    possibleWords.shave(inWordLength);
+}
+
+std::string Guesser::firstGuess(bool verbose = false) {
+    std::string ret;
+    for (std::string w : firstGuessList) {
+        if (w.length() == knowledge.getWordLength()) {
+            if (verbose) {
+                std::cout << "Using default first guess" << std::endl;
+            }
+            ret = w;
+            break;
+        }
+    }
+    isFirstGuess = false;
+    return ret;
 }
 
 std::string Guesser::nextGuess(bool verbose = false) {
+    std::string bestWord;
+    if (isFirstGuess) {
+        bestWord = firstGuess(verbose);
+    }
+
+    if (!bestWord.empty()) {
+        return bestWord;
+    }
+
+
     if (possibleWords.wordCount() == 0) {
         throw std::invalid_argument("Dictionary is empty");
     }
 
     std::list<std::string> wordList = possibleWords.getList();
-    std::string bestWord = wordList.front();
+    bestWord = wordList.front();
     size_t bestTotal = wordList.size()*wordList.size()+1;
     size_t numTested = 0;
 
@@ -62,9 +87,13 @@ std::string Guesser::nextGuess(bool verbose = false) {
     return bestWord;
 }
 
-void Guesser::updateKnowledge(std::string guess, std::string feedback) {
+void Guesser::updateKnowledge(std::string guess, std::string feedback, bool verbose) {
     knowledge.update(guess, feedback);
     possibleWords.subTrie(knowledge);
+    if (verbose) {
+        printKnowledge();
+        std::cout << possibleWords.wordCount() << " possible words" << std::endl;
+    }
 
     // if (possibleWords.wordCount() < 100) {
     //     possibleWords.print();

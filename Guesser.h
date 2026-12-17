@@ -15,13 +15,16 @@ private:
     Knowledge knowledge;
     size_t wordLength;
     Wordle helperWordle;
+    std::list<std::string> firstGuessList = {"raise", "ranids"};
+    bool isFirstGuess;
+    std::string firstGuess(bool verbose);
 
 public:
     Guesser(std::string fileName, size_t inWordLength);
 
     std::string nextGuess(bool verbose);
 
-    void updateKnowledge(std::string guess, std::string feedback);
+    void updateKnowledge(std::string guess, std::string feedback, bool verbose = false);
 
     void printKnowledge() const;
 

@@ -68,7 +68,7 @@ std::string Guesser::nextGuess(bool verbose = false) {
         }
 
 
-        for (std::string word2 : subWordList) {
+        for (const std::string& word2 : subWordList) {
             // std::cout << "Testing " << word1 << " and " << word2 << std::endl;
 
             helperWordle.set(word2);
@@ -87,7 +87,7 @@ std::string Guesser::nextGuess(bool verbose = false) {
     return bestWord;
 }
 
-void Guesser::updateKnowledge(std::string guess, std::string feedback, bool verbose) {
+void Guesser::updateKnowledge(std::string guess, std::string feedback, const bool verbose) {
     knowledge.update(guess, feedback);
     possibleWords.subTrie(knowledge);
     if (verbose) {

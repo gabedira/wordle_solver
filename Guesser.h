@@ -15,7 +15,8 @@ private:
     Knowledge knowledge;
     size_t wordLength;
     Wordle helperWordle;
-    std::list<std::string> firstGuessList = {"raise", "ranids"};
+    std::list<std::string> firstGuessList = {"eau", "spae", "raise", "ranids", "gilders", "cardings",
+        "ostracine", "logarithms"};
     bool isFirstGuess;
     std::string firstGuess(bool verbose);
 
@@ -28,7 +29,7 @@ public:
 
     void printKnowledge() const;
 
-    std::string getColorfulString(std::string guess, std::string feedback) const;
+    // std::string getColorfulString(std::string guess, std::string feedback) const;
 };
 
 

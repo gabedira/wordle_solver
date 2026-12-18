@@ -7,8 +7,7 @@
 #include "Trie.h"
 
 int main() {
-
-
+    
     std::string guess = " ";
     // std::cout << guess1 << std::endl;
     std::string ans;
@@ -17,7 +16,7 @@ int main() {
     Wordle wordle(ans);
 
     size_t correctLength = ans.length();
-    Guesser guesser("ospd.txt", correctLength);
+    Guesser guesser("words_alpha.txt", correctLength);
 
     size_t numRounds = 0;
     std::string feedback;
